@@ -1,1 +1,289 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b50">
+<meta name="description" content="Compra Fácil: encontre ofertas e produtos selecionados.">
+<title>Compra Fácil | Encontrou, Gostou, Comprou!</title>
+<style>
+:root {
+  --azul: #102b50;
+  --azul2: #17477c;
+  --laranja: #ff9d28;
+  --fundo: #f4f6fa;
+  --texto: #202b3c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+header {
+  background: var(--azul);
+  color: white;
+  padding: 18px 5%;
+}
+.topo {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.logo { font-size: 25px; font-weight: bold; }
+.logo span { color: var(--laranja); }
+.slogan { font-size: 12px; margin-top: 5px; color: #d9e5f5; }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+.hero {
+  background: linear-gradient(120deg, var(--azul), var(--azul2));
+  color: white;
+  padding: 55px 5%;
+  text-align: center;
+}
+.hero h1 { font-size: clamp(28px, 5vw, 42px); margin: 0 0 12px; }
+.hero p { color: #e2eaf5; margin-bottom: 25px; }
+.busca {
+  max-width: 570px;
+  margin: auto;
+  display: flex;
+  background: white;
+  border-radius: 10px;
+  padding: 5px;
+}
+.busca input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 13px;
+  font-size: 15px;
+}
+.busca button {
+  background: var(--laranja);
+  border: 0;
+  border-radius: 7px;
+  padding: 0 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+main { max-width: 1100px; margin: auto; padding: 30px 5%; }
+h2 { color: var(--azul); font-size: 23px; }
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 30px;
+}
+.categorias button {
+  border: 1px solid #d9dfeb;
+  background: white;
+  color: var(--azul);
+  border-radius: 20px;
+  padding: 10px 17px;
+  cursor: pointer;
+}
+.categorias button.ativo,
+.categorias button:hover {
+  background: var(--azul);
+  color: white;
+}
+.grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.produto {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 13px #102b5010;
+  padding-bottom: 17px;
+}
+.foto {
+  height: 145px;
+  background: #eaf0f8;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+}
+.info { padding: 14px; }
+.info small { color: #718096; }
+.info h3 { font-size: 16px; min-height: 38px; margin: 9px 0; }
+.preco { color: var(--azul); font-size: 19px; font-weight: bold; }
+.comprar {
+  display: block;
+  text-align: center;
+  background: var(--laranja);
+  color: #18263a;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 11px;
+  border-radius: 7px;
+  margin-top: 13px;
+}
+.comprar:hover { filter: brightness(.95); }
+.aviso {
+  background: #fff7e9;
+  border: 1px solid #f5d9ad;
+  padding: 13px;
+  border-radius: 8px;
+  color: #684713;
+  font-size: 13px;
+  margin-top: 25px;
+}
+.vazio { display: none; padding: 20px; }
+footer {
+  background: var(--azul);
+  color: #dce6f3;
+  text-align: center;
+  padding: 25px 5%;
+  font-size: 13px;
+  margin-top: 35px;
+}
+@media(max-width: 800px) {
+  .grade { grid-template-columns: repeat(2, 1fr); }
+  nav a { margin-left: 8px; }
+}
+@media(max-width: 420px) {
+  .topo { align-items: flex-start; flex-direction: column; }
+  nav a { margin: 0 12px 0 0; }
+  .hero { padding: 42px 5%; }
+  .grade { gap: 11px; }
+  .foto { height: 115px; font-size: 52px; }
+  .info { padding: 11px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <div>
+      <div class="logo">🛍️ Compra <span>Fácil</span></div>
+      <div class="slogan">Encontrou, Gostou, Comprou!</div>
+    </div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+<section class="hero" id="inicio">
+  <h1>Comprar bem ficou mais fácil!</h1>
+  <p>Encontre produtos selecionados em um só lugar.</p>
+  <div class="busca">
+    <input id="pesquisa" type="search" placeholder="O que você está procurando?">
+    <button onclick="filtrar()">Buscar</button>
+  </div>
+</section>
+<main id="produtos">
+  <h2>Explore nossas categorias</h2>
+  <div class="categorias">
+    <button class="ativo" onclick="categoria('todos',this)">Todos</button>
+    <button onclick="categoria('eletronicos',this)">Eletrônicos</button>
+    <button onclick="categoria('casa',this)">Casa</button>
+    <button onclick="categoria('acessorios',this)">Acessórios</button>
+  </div>
+  <h2>Produtos em destaque</h2>
+  <div class="grade" id="grade">
+    <article class="produto" data-categoria="eletronicos">
+      <div class="foto">🎧</div>
+      <div class="info">
+        <small>Eletrônicos</small>
+        <h3>Fone Bluetooth</h3>
+        <div class="preco">Consulte a oferta</div>
+        <a class="comprar" href="#" onclick="avisoLink(event)">Ver oferta</a>
+      </div>
+    </article>
+    <article class="produto" data-categoria="casa">
+      <div class="foto">🧴</div>
+      <div class="info">
+        <small>Casa</small>
+        <h3>Garrafa térmica</h3>
+        <div class="preco">Consulte a oferta</div>
+        <a class="comprar" href="#" onclick="avisoLink(event)">Ver oferta</a>
+      </div>
+    </article>
+    <article class="produto" data-categoria="casa">
+      <div class="foto">💡</div>
+      <div class="info">
+        <small>Casa</small>
+        <h3>Luminária LED</h3>
+        <div class="preco">Consulte a oferta</div>
+        <a class="comprar" href="#" onclick="avisoLink(event)">Ver oferta</a>
+      </div>
+    </article>
+    <article class="produto" data-categoria="acessorios">
+      <div class="foto">⌚</div>
+      <div class="info">
+        <small>Acessórios</small>
+        <h3>Relógio digital</h3>
+        <div class="preco">Consulte a oferta</div>
+        <a class="comprar" href="#" onclick="avisoLink(event)">Ver oferta</a>
+      </div>
+    </article>
+  </div>
+  <p class="vazio" id="vazio">Nenhum produto encontrado.</p>
+  <div class="aviso">
+    Esta é uma vitrine inicial de demonstração. Os produtos e ofertas são exemplos.
+    Os links de afiliado serão inseridos antes da divulgação da loja.
+  </div>
+</main>
+<footer id="contato">
+  <strong>Compra Fácil</strong><br>
+  Encontrou, Gostou, Comprou!<br><br>
+  © 2026 Compra Fácil. Todos os direitos reservados.
+</footer>
+<script>
+let categoriaAtual = 'todos';
+
+function categoria(nome, botao) {
+  categoriaAtual = nome;
+  document.querySelectorAll('.categorias button')
+    .forEach(b => b.classList.remove('ativo'));
+  botao.classList.add('ativo');
+  filtrar();
+}
+
+function filtrar() {
+  const termo = document.getElementById('pesquisa').value
+    .toLowerCase().trim();
+  let encontrados = 0;
+
+  document.querySelectorAll('.produto').forEach(produto => {
+    const nome = produto.innerText.toLowerCase();
+    const cat = produto.dataset.categoria;
+    const correspondeCategoria =
+      categoriaAtual === 'todos' || cat === categoriaAtual;
+    const correspondeBusca = nome.includes(termo);
+    const mostrar = correspondeCategoria && correspondeBusca;
+
+    produto.style.display = mostrar ? '' : 'none';
+    if (mostrar) encontrados++;
+  });
+
+  document.getElementById('vazio').style.display =
+    encontrados ? 'none' : 'block';
+}
+
+document.getElementById('pesquisa')
+  .addEventListener('input', filtrar);
+
+function avisoLink(event) {
+  event.preventDefault();
+  alert('Esta oferta ainda está em preparação. O link do afiliado será adicionado em breve!');
+}
+</script>
+</body>
+</html>
+
