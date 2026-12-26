@@ -122,14 +122,10 @@ h2 { color: var(--azul); }
   padding: 11px;
   border-radius: 7px;
 }
-.aviso {
-  background: #fff7e9;
-  border: 1px solid #f5d9ad;
-  padding: 13px;
-  border-radius: 8px;
-  color: #684713;
-  font-size: 13px;
-  margin-top: 25px;
+.comprar.indisponivel {
+  background: #e5e7eb;
+  color: #777;
+  cursor: not-allowed;
 }
 .vazio { display: none; padding: 20px; }
 footer {
@@ -187,13 +183,14 @@ footer {
 
   <h2>Produtos em destaque</h2>
   <div class="grade" id="grade">
+
     <article class="produto" data-categoria="eletronicos">
       <div class="foto">🎧</div>
       <div class="info">
         <small>Eletrônicos</small>
         <h3>Fone Bluetooth</h3>
         <div class="preco">Consulte a oferta</div>
-        <a class="comprar" href="#" onclick="avisoLink(event)">Ver oferta</a>
+        <span class="comprar indisponivel">Em breve</span>
       </div>
     </article>
 
@@ -203,7 +200,7 @@ footer {
         <small>Casa</small>
         <h3>Garrafa térmica</h3>
         <div class="preco">Consulte a oferta</div>
-         <a class="comprar" href="https://meli.la/31LxjpL" target="_blank" rel="noopener noreferrer">Ver oferta</a>
+        <a class="comprar" href="https://meli.la/31LxjpL" target="_blank" rel="noopener noreferrer">Ver oferta</a>
       </div>
     </article>
 
@@ -213,7 +210,7 @@ footer {
         <small>Casa</small>
         <h3>Luminária LED</h3>
         <div class="preco">Consulte a oferta</div>
-        <a class="comprar" href="#" onclick="avisoLink(event)">Ver oferta</a>
+        <span class="comprar indisponivel">Em breve</span>
       </div>
     </article>
 
@@ -223,18 +220,12 @@ footer {
         <small>Acessórios</small>
         <h3>Relógio digital</h3>
         <div class="preco">Consulte a oferta</div>
-        <a class="comprar" href="#" onclick="avisoLink(event)">Ver oferta</a>
+        <span class="comprar indisponivel">Em breve</span>
       </div>
     </article>
-  </div>
 
+  </div>
   <p class="vazio" id="vazio">Nenhum produto encontrado.</p>
-
-  <div class="aviso">
-    Esta é uma vitrine inicial de demonstração.
-    Os produtos e ofertas são exemplos.
-    Os links de afiliado serão inseridos antes da divulgação da loja.
-  </div>
 </main>
 
 <footer id="contato">
@@ -277,11 +268,6 @@ function filtrar() {
 
 document.getElementById('pesquisa')
   .addEventListener('input', filtrar);
-
-function avisoLink(event) {
-  event.preventDefault();
-  alert('Esta oferta ainda está em preparação. O link do afiliado será adicionado em breve!');
-}
 </script>
 </body>
 </html>
