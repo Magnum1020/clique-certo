@@ -1,9 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Compra Fácil | Sua loja online</title>
+
+<!-- GOOGLE ANALYTICS -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-89FS57EZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-89FS57EZH');
+</script>
 
 <style>
 :root {
@@ -378,6 +388,22 @@ function filtrar() {
 
 document.getElementById('pesquisa')
   .addEventListener('input', filtrar);
+
+// ACOMPANHAR CLIQUES NAS OFERTAS
+document.querySelectorAll('a.comprar[href]').forEach(link => {
+  link.addEventListener('click', function() {
+    const produto = this.closest('.produto');
+    const nome = produto
+      ? produto.querySelector('h3').innerText
+      : 'Produto não identificado';
+
+    gtag('event', 'click_oferta', {
+      produto: nome,
+      link_url: this.href,
+      transport_type: 'beacon'
+    });
+  });
+});
 </script>
 
 </body>
