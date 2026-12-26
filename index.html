@@ -399,8 +399,7 @@ document.querySelectorAll('a.comprar[href]').forEach(link => {
 
     gtag('event', 'click_oferta', {
       produto: nome,
-      link_url: this.href,
-      transport_type: 'beacon'
+      link_url: this.href
     });
   });
 });
