@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -20,6 +20,7 @@
   --azul: #18263a;
   --laranja: #ffad32;
   --fundo: #f5f6fa;
+  --shopee: #ee4d2d;
 }
 * { box-sizing: border-box; }
 
@@ -55,6 +56,8 @@ nav a {
   text-decoration: none;
   margin-left: 15px;
 }
+
+nav a:hover { color: var(--laranja); }
 
 .hero {
   background: linear-gradient(120deg,#18263a,#304d70);
@@ -154,10 +157,50 @@ h2 { color: var(--azul); }
   border-radius: 7px;
 }
 
+.comprar:hover { opacity: .85; }
+
 .indisponivel {
   background: #e5e8ed;
   color: #666;
   cursor: default;
+}
+
+/* DESTAQUE SHOPEE */
+.shopee-destaque {
+  margin-top: 35px;
+  padding: 30px 20px;
+  border-radius: 14px;
+  background: linear-gradient(120deg,#ee4d2d,#ff754c);
+  color: white;
+  text-align: center;
+  box-shadow: 0 4px 15px #00000015;
+}
+
+.shopee-destaque h2 {
+  color: white;
+  margin-top: 0;
+  font-size: 25px;
+}
+
+.shopee-destaque p {
+  line-height: 1.6;
+}
+
+.botao-shopee {
+  display: inline-block;
+  background: white;
+  color: #ee4d2d;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 14px 25px;
+  border-radius: 8px;
+  margin-top: 10px;
+  transition: transform .2s, opacity .2s;
+}
+
+.botao-shopee:hover {
+  transform: scale(1.04);
+  opacity: .95;
 }
 
 .aviso {
@@ -194,6 +237,7 @@ footer {
   .grade { gap: 11px; }
   .foto { height: 115px; font-size: 52px; }
   .info { padding: 11px; }
+  .shopee-destaque { padding: 24px 15px; }
 }
 </style>
 </head>
@@ -209,6 +253,7 @@ footer {
     <nav>
       <a href="#inicio">Início</a>
       <a href="#produtos">Produtos</a>
+      <a href="#ofertas-shopee">Shopee</a>
       <a href="#contato">Contato</a>
     </nav>
   </div>
@@ -239,7 +284,6 @@ footer {
 
   <div class="grade" id="grade">
 
-    <!-- FONE BLUETOOTH -->
     <article class="produto" data-categoria="eletronicos">
       <div class="foto">🎧</div>
       <div class="info">
@@ -253,7 +297,6 @@ footer {
       </div>
     </article>
 
-    <!-- GARRAFA TERMICA -->
     <article class="produto" data-categoria="casa">
       <div class="foto">🧴</div>
       <div class="info">
@@ -264,7 +307,6 @@ footer {
       </div>
     </article>
 
-    <!-- LUMINARIA -->
     <article class="produto" data-categoria="casa">
       <div class="foto">💡</div>
       <div class="info">
@@ -275,7 +317,6 @@ footer {
       </div>
     </article>
 
-    <!-- RELOGIO -->
     <article class="produto" data-categoria="acessorios">
       <div class="foto">⌚</div>
       <div class="info">
@@ -286,7 +327,6 @@ footer {
       </div>
     </article>
 
-    <!-- REFIL CADEIRA DE PRAIA -->
     <article class="produto" data-categoria="casa">
       <div class="foto">🏖️</div>
       <div class="info">
@@ -300,7 +340,6 @@ footer {
       </div>
     </article>
 
-    <!-- GUARDA-SOL -->
     <article class="produto" data-categoria="casa">
       <div class="foto">⛱️</div>
       <div class="info">
@@ -314,7 +353,6 @@ footer {
       </div>
     </article>
 
-    <!-- SACA AREIA PARA GUARDA-SOL -->
     <article class="produto" data-categoria="casa">
       <div class="foto">🏖️</div>
       <div class="info">
@@ -334,9 +372,34 @@ footer {
     Nenhum produto encontrado.
   </p>
 
+  <!-- DESTAQUE DE AFILIADO SHOPEE -->
+  <section class="shopee-destaque" id="ofertas-shopee">
+    <h2>🛍️ Ofertas especiais na Shopee!</h2>
+    <p>
+      Encontre produtos, aproveite ofertas e descubra
+      novidades na Shopee através da Compra Fácil.
+    </p>
+
+    <a class="botao-shopee"
+       href="https://s.shopee.com.br/50biaBqIJa"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-plataforma="Shopee">
+       🛒 CONFERIR OFERTAS NA SHOPEE
+    </a>
+
+    <p><small>Confira os produtos e condições diretamente na Shopee.</small></p>
+  </section>
+
   <div class="aviso">
     Novas ofertas serão adicionadas à nossa vitrine.
     Acompanhe as novidades da Compra Fácil!
+  </div>
+
+  <div class="aviso">
+    Alguns links desta loja são links de afiliados.
+    Podemos receber uma comissão por compras qualificadas,
+    sem custo adicional para você.
   </div>
 
 </main>
@@ -389,21 +452,32 @@ function filtrar() {
 document.getElementById('pesquisa')
   .addEventListener('input', filtrar);
 
-// ACOMPANHAR CLIQUES NAS OFERTAS
-document.querySelectorAll('a.comprar[href]').forEach(link => {
-  link.addEventListener('click', function() {
-    const produto = this.closest('.produto');
-    const nome = produto
-      ? produto.querySelector('h3').innerText
-      : 'Produto não identificado';
+// ACOMPANHAR CLIQUES NOS LINKS DE OFERTAS
+document.querySelectorAll('a.comprar[href], a.botao-shopee[href]')
+  .forEach(link => {
+    link.addEventListener('click', function() {
+      const produto = this.closest('.produto');
 
-    gtag('event', 'click_oferta', {
-      produto: nome,
-      link_url: this.href
+      const nome = produto
+        ? produto.querySelector('h3').innerText
+        : 'Ofertas Shopee';
+
+      const plataforma = this.dataset.plataforma ||
+        (this.href.includes('meli.la')
+          ? 'Mercado Livre'
+          : 'Outro');
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'click_oferta', {
+          produto: nome,
+          plataforma: plataforma,
+          link_url: this.href
+        });
+      }
     });
   });
-});
 </script>
 
 </body>
 </html>
+```
