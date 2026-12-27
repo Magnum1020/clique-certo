@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,10 +9,10 @@
 <!-- GOOGLE ANALYTICS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-89FS57EKZH"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-89FS57EKZH');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-89FS57EKZH');
 </script>
 
 <style>
@@ -22,6 +22,7 @@
   --fundo: #f5f6fa;
   --shopee: #ee4d2d;
 }
+
 * { box-sizing: border-box; }
 
 body {
@@ -126,19 +127,32 @@ h2 { color: var(--azul); }
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 3px 12px #00000010;
+  transition: transform .2s;
 }
 
+.produto:hover {
+  transform: translateY(-4px);
+}
+
+/* FOTOS DOS PRODUTOS */
 .foto {
-  height: 145px;
-  display: grid;
-  place-items: center;
-  background: #edf0f5;
-  font-size: 65px;
+  height: 190px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .info { padding: 15px; }
 .info small { color: #777; }
-.info h3 { color: var(--azul); }
+.info h3 { color: var(--azul); min-height: 42px; }
 
 .preco {
   color: #17834a;
@@ -165,7 +179,7 @@ h2 { color: var(--azul); }
   cursor: default;
 }
 
-/* DESTAQUE SHOPEE */
+/* SHOPEE */
 .shopee-destaque {
   margin-top: 35px;
   padding: 30px 20px;
@@ -182,9 +196,7 @@ h2 { color: var(--azul); }
   font-size: 25px;
 }
 
-.shopee-destaque p {
-  line-height: 1.6;
-}
+.shopee-destaque p { line-height: 1.6; }
 
 .botao-shopee {
   display: inline-block;
@@ -195,13 +207,9 @@ h2 { color: var(--azul); }
   padding: 14px 25px;
   border-radius: 8px;
   margin-top: 10px;
-  transition: transform .2s, opacity .2s;
 }
 
-.botao-shopee:hover {
-  transform: scale(1.04);
-  opacity: .95;
-}
+.botao-shopee:hover { opacity: .9; }
 
 .aviso {
   background: #fff7e9;
@@ -233,9 +241,10 @@ footer {
     align-items: flex-start;
     flex-direction: column;
   }
+
   .hero { padding: 42px 5%; }
   .grade { gap: 11px; }
-  .foto { height: 115px; font-size: 52px; }
+  .foto { height: 145px; }
   .info { padding: 11px; }
   .shopee-destaque { padding: 24px 15px; }
 }
@@ -250,6 +259,7 @@ footer {
       <div class="logo">🛍️ Compra <span>Fácil</span></div>
       <div class="slogan">Encontrou, Gostou, Comprou!</div>
     </div>
+
     <nav>
       <a href="#inicio">Início</a>
       <a href="#produtos">Produtos</a>
@@ -262,6 +272,7 @@ footer {
 <section class="hero" id="inicio">
   <h1>Comprar bem ficou mais fácil!</h1>
   <p>Encontre produtos selecionados em um só lugar.</p>
+
   <div class="busca">
     <input id="pesquisa" type="search"
     placeholder="O que você está procurando?">
@@ -271,150 +282,170 @@ footer {
 
 <main id="produtos">
 
-  <h2>Explore nossas categorias</h2>
+<h2>Explore nossas categorias</h2>
 
-  <div class="categorias">
-    <button class="ativo" onclick="categoria('todos',this)">Todos</button>
-    <button onclick="categoria('eletronicos',this)">Eletrônicos</button>
-    <button onclick="categoria('casa',this)">Casa</button>
-    <button onclick="categoria('acessorios',this)">Acessórios</button>
+<div class="categorias">
+  <button class="ativo" onclick="categoria('todos',this)">Todos</button>
+  <button onclick="categoria('eletronicos',this)">Eletrônicos</button>
+  <button onclick="categoria('casa',this)">Casa</button>
+  <button onclick="categoria('acessorios',this)">Acessórios</button>
+</div>
+
+<h2>Produtos em destaque</h2>
+
+<div class="grade" id="grade">
+
+<!-- 1 - FONE BLUETOOTH -->
+<article class="produto" data-categoria="eletronicos">
+  <div class="foto">
+    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=85"
+    alt="Fone de ouvido Bluetooth">
   </div>
-
-  <h2>Produtos em destaque</h2>
-
-  <div class="grade" id="grade">
-
-    <article class="produto" data-categoria="eletronicos">
-      <div class="foto">🎧</div>
-      <div class="info">
-        <small>Eletrônicos</small>
-        <h3>Fone Bluetooth</h3>
-        <div class="preco">Consulte a oferta</div>
-        <a class="comprar"
-        href="https://meli.la/31LxjpL"
-        target="_blank" rel="noopener noreferrer">
-        Ver oferta</a>
-      </div>
-    </article>
-
-    <article class="produto" data-categoria="casa">
-      <div class="foto">🧴</div>
-      <div class="info">
-        <small>Casa</small>
-        <h3>Garrafa térmica</h3>
-        <div class="preco">Consulte a oferta</div>
-        <span class="comprar indisponivel">Em breve</span>
-      </div>
-    </article>
-
-    <article class="produto" data-categoria="casa">
-      <div class="foto">💡</div>
-      <div class="info">
-        <small>Casa</small>
-        <h3>Luminária LED</h3>
-        <div class="preco">Consulte a oferta</div>
-        <span class="comprar indisponivel">Em breve</span>
-      </div>
-    </article>
-
-    <article class="produto" data-categoria="acessorios">
-      <div class="foto">⌚</div>
-      <div class="info">
-        <small>Acessórios</small>
-        <h3>Relógio digital</h3>
-        <div class="preco">Consulte a oferta</div>
-        <span class="comprar indisponivel">Em breve</span>
-      </div>
-    </article>
-
-    <article class="produto" data-categoria="casa">
-      <div class="foto">🏖️</div>
-      <div class="info">
-        <small>Casa e Praia</small>
-        <h3>Refil para Cadeira de Praia</h3>
-        <div class="preco">R$ 49,97 | Kit com 2 unidades</div>
-        <a class="comprar"
-        href="https://meli.la/2yD1XTM"
-        target="_blank" rel="noopener noreferrer">
-        Ver oferta</a>
-      </div>
-    </article>
-
-    <article class="produto" data-categoria="casa">
-      <div class="foto">⛱️</div>
-      <div class="info">
-        <small>Casa e Praia</small>
-        <h3>Guarda-Sol Gigante 2,40 m</h3>
-        <div class="preco">R$ 99,10</div>
-        <a class="comprar"
-        href="https://meli.la/1XYtQQ6"
-        target="_blank" rel="noopener noreferrer">
-        Ver oferta</a>
-      </div>
-    </article>
-
-    <article class="produto" data-categoria="casa">
-      <div class="foto">🏖️</div>
-      <div class="info">
-        <small>Casa e Praia</small>
-        <h3>Saca Areia para Guarda-Sol Azul</h3>
-        <div class="preco">R$ 29,90</div>
-        <a class="comprar"
-        href="https://meli.la/1ZHPqwK"
-        target="_blank" rel="noopener noreferrer">
-        Ver oferta</a>
-      </div>
-    </article>
-
-    <!-- NOVO PRODUTO -->
-    <article class="produto" data-categoria="casa">
-      <div class="foto">🔌</div>
-      <div class="info">
-        <small>Casa Inteligente</small>
-        <h3>Interruptor Inteligente Wi-Fi Novadigital 3 Teclas</h3>
-        <div class="preco">Consulte a oferta</div>
-        <a class="comprar"
-        href="https://meli.la/18g5tEw"
-        target="_blank" rel="noopener noreferrer">
-        Ver oferta</a>
-      </div>
-    </article>
-
+  <div class="info">
+    <small>Eletrônicos</small>
+    <h3>Fone Bluetooth</h3>
+    <div class="preco">Consulte a oferta</div>
+    <a class="comprar" href="https://meli.la/31LxjpL"
+    target="_blank" rel="noopener noreferrer">Ver oferta</a>
   </div>
+</article>
 
-  <p class="vazio" id="vazio">
-    Nenhum produto encontrado.
+<!-- 2 - GARRAFA TÉRMICA -->
+<article class="produto" data-categoria="casa">
+  <div class="foto">
+    <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=85"
+    alt="Garrafa para água">
+  </div>
+  <div class="info">
+    <small>Casa</small>
+    <h3>Garrafa térmica</h3>
+    <div class="preco">Consulte a oferta</div>
+    <span class="comprar indisponivel">Em breve</span>
+  </div>
+</article>
+
+<!-- 3 - LUMINÁRIA LED -->
+<article class="produto" data-categoria="casa">
+  <div class="foto">
+    <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=85"
+    alt="Luminária">
+  </div>
+  <div class="info">
+    <small>Casa</small>
+    <h3>Luminária LED</h3>
+    <div class="preco">Consulte a oferta</div>
+    <span class="comprar indisponivel">Em breve</span>
+  </div>
+</article>
+
+<!-- 4 - RELÓGIO DIGITAL -->
+<article class="produto" data-categoria="acessorios">
+  <div class="foto">
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=85"
+    alt="Relógio de pulso">
+  </div>
+  <div class="info">
+    <small>Acessórios</small>
+    <h3>Relógio digital</h3>
+    <div class="preco">Consulte a oferta</div>
+    <span class="comprar indisponivel">Em breve</span>
+  </div>
+</article>
+
+<!-- 5 - REFIL PARA CADEIRA DE PRAIA -->
+<article class="produto" data-categoria="casa">
+  <div class="foto">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=85"
+    alt="Praia e área de lazer">
+  </div>
+  <div class="info">
+    <small>Casa e Praia</small>
+    <h3>Refil para Cadeira de Praia</h3>
+    <div class="preco">R$ 49,97 | Kit com 2 unidades</div>
+    <a class="comprar" href="https://meli.la/2yD1XTM"
+    target="_blank" rel="noopener noreferrer">Ver oferta</a>
+  </div>
+</article>
+
+<!-- 6 - GUARDA-SOL -->
+<article class="produto" data-categoria="casa">
+  <div class="foto">
+    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=85"
+    alt="Guarda-sol e praia">
+  </div>
+  <div class="info">
+    <small>Casa e Praia</small>
+    <h3>Guarda-Sol Gigante 2,40 m</h3>
+    <div class="preco">R$ 99,10</div>
+    <a class="comprar" href="https://meli.la/1XYtQQ6"
+    target="_blank" rel="noopener noreferrer">Ver oferta</a>
+  </div>
+</article>
+
+<!-- 7 - SACA AREIA -->
+<article class="produto" data-categoria="casa">
+  <div class="foto">
+    <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=600&q=85"
+    alt="Acessórios de praia">
+  </div>
+  <div class="info">
+    <small>Casa e Praia</small>
+    <h3>Saca Areia para Guarda-Sol Azul</h3>
+    <div class="preco">R$ 29,90</div>
+    <a class="comprar" href="https://meli.la/1ZHPqwK"
+    target="_blank" rel="noopener noreferrer">Ver oferta</a>
+  </div>
+</article>
+
+<!-- 8 - INTERRUPTOR INTELIGENTE -->
+<article class="produto" data-categoria="casa">
+  <div class="foto">
+    <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=85"
+    alt="Dispositivo de casa inteligente">
+  </div>
+  <div class="info">
+    <small>Casa Inteligente</small>
+    <h3>Interruptor Inteligente Wi-Fi Novadigital 3 Teclas</h3>
+    <div class="preco">Consulte a oferta</div>
+    <a class="comprar" href="https://meli.la/18g5tEw"
+    target="_blank" rel="noopener noreferrer">Ver oferta</a>
+  </div>
+</article>
+
+</div>
+
+<p class="vazio" id="vazio">
+  Nenhum produto encontrado.
+</p>
+
+<!-- SHOPEE -->
+<section class="shopee-destaque" id="ofertas-shopee">
+  <h2>🛍️ Ofertas especiais na Shopee!</h2>
+  <p>
+    Encontre produtos, aproveite ofertas e descubra
+    novidades na Shopee através da Compra Fácil.
   </p>
 
-  <!-- DESTAQUE DE AFILIADO SHOPEE -->
-  <section class="shopee-destaque" id="ofertas-shopee">
-    <h2>🛍️ Ofertas especiais na Shopee!</h2>
-    <p>
-      Encontre produtos, aproveite ofertas e descubra
-      novidades na Shopee através da Compra Fácil.
-    </p>
+  <a class="botao-shopee"
+  href="https://s.shopee.com.br/60UFqVX7bJ"
+  target="_blank" rel="noopener noreferrer"
+  data-plataforma="Shopee">
+    🛒 CONFERIR OFERTAS NA SHOPEE
+  </a>
 
-    <a class="botao-shopee"
-       href="https://s.shopee.com.br/60UFqVX7bJ"
-       target="_blank"
-       rel="noopener noreferrer"
-       data-plataforma="Shopee">
-       🛒 CONFERIR OFERTAS NA SHOPEE
-    </a>
+  <p><small>Confira os produtos e condições diretamente na Shopee.</small></p>
+</section>
 
-    <p><small>Confira os produtos e condições diretamente na Shopee.</small></p>
-  </section>
+<div class="aviso">
+  Novas ofertas serão adicionadas à nossa vitrine.
+  Acompanhe as novidades da Compra Fácil!
+</div>
 
-  <div class="aviso">
-    Novas ofertas serão adicionadas à nossa vitrine.
-    Acompanhe as novidades da Compra Fácil!
-  </div>
-
-  <div class="aviso">
-    Alguns links desta loja são links de afiliados.
-    Podemos receber uma comissão por compras qualificadas,
-    sem custo adicional para você.
-  </div>
+<div class="aviso">
+  Alguns links desta loja são links de afiliados.
+  Podemos receber uma comissão por compras qualificadas,
+  sem custo adicional para você.
+</div>
 
 </main>
 
@@ -466,7 +497,7 @@ function filtrar() {
 document.getElementById('pesquisa')
   .addEventListener('input', filtrar);
 
-// ACOMPANHAR CLIQUES NOS LINKS DE OFERTAS
+// REGISTRO DE CLIQUES NO GOOGLE ANALYTICS
 document.querySelectorAll('a.comprar[href], a.botao-shopee[href]')
   .forEach(link => {
     link.addEventListener('click', function() {
@@ -494,4 +525,3 @@ document.querySelectorAll('a.comprar[href], a.botao-shopee[href]')
 
 </body>
 </html>
-```
