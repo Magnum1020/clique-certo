@@ -734,6 +734,17 @@
     }
       .selo-shopee{background:#ee4d2d;color:#fff}
 
+    /* Banner animado de ofertas */
+    .banner-ofertas{margin:22px 0 6px;border-radius:22px;padding:22px;color:#fff;overflow:hidden;position:relative;background:linear-gradient(120deg,#f08c00,#ff6a00,#1d3557,#f08c00);background-size:300% 300%;animation:bannerMexendo 8s ease infinite;box-shadow:0 16px 36px rgba(240,140,0,.30)}
+    @keyframes bannerMexendo{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .banner-ofertas h2{margin:0 0 6px;font-size:28px;line-height:1.15}
+    .banner-ofertas p{margin:0 0 14px;font-size:16px}
+    .banner-ofertas .frases{height:24px;overflow:hidden;font-weight:800}
+    .banner-ofertas .frases span{display:block;height:24px;animation:frasesSubindo 9s ease-in-out infinite}
+    @keyframes frasesSubindo{0%,25%{transform:translateY(0)}33%,58%{transform:translateY(-24px)}66%,91%{transform:translateY(-48px)}100%{transform:translateY(0)}}
+    .banner-ofertas a{display:inline-block;background:#fff;color:#1d3557;font-weight:900;padding:12px 20px;border-radius:999px;text-decoration:none;animation:pulsoBanner 1.6s ease-in-out infinite}
+    @keyframes pulsoBanner{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
     /* Menu animado Clique Certo */
     .categorias{position:sticky;top:10px;z-index:50;padding:10px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(24,38,58,.16);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
     .categorias::-webkit-scrollbar{display:none}
@@ -788,6 +799,14 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
         <p><strong>Transparência:</strong> os links desta página são de afiliado — podemos receber uma comissão por compras qualificadas, sem custo adicional para você. Preços conferidos em <strong>28/12/2026</strong> e sujeitos a alteração na loja. Confira medidas e condições no anúncio antes de comprar.</p>
       </div>
+
+
+      <section class="banner-ofertas" aria-label="Ofertas em destaque">
+        <h2>🔥 Ofertas do verão</h2>
+        <div class="frases" aria-hidden="true"><span>🏖️ Praia a partir de R$ 15,99</span><span>🏠 Casa a partir de R$ 12,96</span><span>💡 Smart a partir de R$ 35,71</span></div>
+        <p>Achadinhos da Shopee e do Mercado Livre, conferidos em 28/12/2026.</p>
+        <a href="#produtos">Ver ofertas 👇</a>
+      </section>
 
       <div class="cabecalho-secao">
         <h2>Produtos em destaque</h2>
