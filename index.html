@@ -242,6 +242,65 @@
       .produto{transition:none}
       .produto:hover{transform:none}
     }
+
+    /* ---------- Visual Clique Certo (corpo inteiro) ---------- */
+    body{
+      background:
+        radial-gradient(900px 420px at 110% -80px, rgba(255,173,50,.22), transparent 60%),
+        radial-gradient(800px 500px at -10% 38%, rgba(46,77,115,.14), transparent 60%),
+        radial-gradient(700px 420px at 105% 78%, rgba(255,173,50,.16), transparent 60%),
+        linear-gradient(180deg,#eef3fa 0%,#f7f9fc 34%,#eef3fa 68%,#f7f9fc 100%);
+      background-attachment:fixed;
+    }
+    header{
+      background:linear-gradient(90deg,#101f36 0%,var(--azul) 55%,#1d3557 100%);
+      border-bottom:3px solid var(--laranja);
+    }
+    .marca-icone{background:linear-gradient(145deg,#ffc65c,var(--laranja) 60%,#f08c00);box-shadow:0 6px 16px rgba(255,173,50,.35)}
+    main{padding-top:36px}
+    .aviso-afiliado{
+      background:linear-gradient(120deg,#fff8ec,#fff 70%);
+      box-shadow:0 8px 24px rgba(24,38,58,.07);
+    }
+    .cabecalho-secao h2{position:relative;padding-bottom:10px}
+    .cabecalho-secao h2::after{
+      content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:999px;
+      background:linear-gradient(90deg,var(--laranja),#ffd27a);
+    }
+    .categorias button{box-shadow:0 4px 14px rgba(24,38,58,.06);transition:all .15s ease}
+    .categorias button:hover{border-color:var(--laranja);transform:translateY(-1px)}
+    .categorias button.ativo{
+      background:linear-gradient(120deg,var(--azul),#2e4d73);border-color:transparent;
+      box-shadow:0 8px 20px rgba(24,38,58,.25);
+    }
+    .produto{
+      border:1px solid rgba(226,232,241,.9);border-radius:20px;
+      box-shadow:0 10px 28px rgba(24,38,58,.09);
+      position:relative;
+    }
+    .produto::before{
+      content:"";position:absolute;inset:0 0 auto 0;height:5px;z-index:2;
+      background:linear-gradient(90deg,var(--laranja),#ffd27a,#2e4d73);
+    }
+    .produto:hover{transform:translateY(-6px);box-shadow:0 20px 42px rgba(24,38,58,.16)}
+    .foto img{transition:transform .35s ease}
+    .produto:hover .foto img{transform:scale(1.04)}
+    .foto{overflow:hidden}
+    .comprar{
+      background:linear-gradient(120deg,#ffc65c,var(--laranja) 55%,#f08c00);
+      box-shadow:0 10px 22px rgba(240,140,0,.30);
+    }
+    .comprar:hover{background:linear-gradient(120deg,var(--laranja),#e8940a);color:var(--azul)}
+    .preco{color:#0f6b3a}
+    .shopee-destaque{position:relative;overflow:hidden}
+    .shopee-destaque::before{
+      content:"";position:absolute;inset:-40% -10% auto auto;width:340px;height:340px;border-radius:50%;
+      background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);
+    }
+    footer{
+      background:linear-gradient(180deg,#1d3557 0%,#101f36 100%);
+      border-top:3px solid var(--laranja);
+    }
   </style>
 </head>
 <body>
