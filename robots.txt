@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://magnum1020.github.io/compra-facil/sitemap.xml
