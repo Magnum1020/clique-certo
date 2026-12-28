@@ -733,6 +733,17 @@
       border-top:3px solid var(--laranja);
     }
       .selo-shopee{background:#ee4d2d;color:#fff}
+
+    /* Menu animado Clique Certo */
+    .categorias{position:sticky;top:10px;z-index:50;padding:10px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(24,38,58,.16);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .categorias::-webkit-scrollbar{display:none}
+    .categorias button{flex:0 0 auto;border:2px solid var(--laranja);border-radius:999px;transition:all .25s ease}
+    .categorias button:active{transform:scale(.96)}
+    .categorias button.ativo{background:linear-gradient(120deg,var(--laranja),#f08c00);border-color:transparent;color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(240,140,0,.38)}
+    .categorias .icone{display:inline-block;margin-right:6px;transition:transform .25s ease}
+    .categorias button.ativo .icone{transform:scale(1.25) rotate(-6deg)}
+    @keyframes pulsoMenu{0%{box-shadow:0 0 0 0 rgba(240,140,0,.45)}100%{box-shadow:0 0 0 14px rgba(240,140,0,0)}}
+    .categorias button.ativo{animation:pulsoMenu .6s ease-out}
   </style>
 </head>
 <body>
@@ -784,11 +795,11 @@
       </div>
 
       <div class="categorias" role="group" aria-label="Filtrar por categoria">
-        <button type="button" class="ativo" data-categoria="todos">Todos<span class="qtd">25</span></button>
-        <button type="button" data-categoria="praia">Praia<span class="qtd">12</span></button>
-        <button type="button" data-categoria="eletronicos">Eletrônicos<span class="qtd">4</span></button>
-        <button type="button" data-categoria="casa-inteligente">Casa Inteligente<span class="qtd">4</span></button>
-        <button type="button" data-categoria="casa">Casa<span class="qtd">5</span></button>
+        <button type="button" class="ativo" data-categoria="todos"><span class="icone">🛍️</span>Todos<span class="qtd">25</span></button>
+        <button type="button" data-categoria="praia"><span class="icone">🏖️</span>Praia<span class="qtd">12</span></button>
+        <button type="button" data-categoria="eletronicos"><span class="icone">🎧</span>Eletrônicos<span class="qtd">4</span></button>
+        <button type="button" data-categoria="casa-inteligente"><span class="icone">💡</span>Smart<span class="qtd">4</span></button>
+        <button type="button" data-categoria="casa"><span class="icone">🏠</span>Casa<span class="qtd">5</span></button>
       </div>
 
       <div class="grade" id="grade">
