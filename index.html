@@ -2364,6 +2364,7 @@
         botoesCategoria.forEach(function(b){ b.classList.remove('ativo'); });
         botao.classList.add('ativo');
         filtrar();
+        document.getElementById('produtos').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 
