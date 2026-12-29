@@ -2111,7 +2111,11 @@
         botoesCategoria.forEach(function(b){ b.classList.remove('ativo'); });
         botao.classList.add('ativo');
         filtrar();
-        document.getElementById('produtos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var primeiro = document.querySelector('.produto:not([hidden])');
+        if (primeiro) {
+          var topo = primeiro.getBoundingClientRect().top + window.pageYOffset - 90;
+          window.scrollTo({ top: topo, behavior: 'smooth' });
+        }
       });
     });
 
