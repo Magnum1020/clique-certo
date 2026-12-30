@@ -362,7 +362,8 @@
       </a>
       <nav aria-label="Navegação da loja">
         <a href="#produtos">Produtos</a>
-        <a href="#ofertas-shopee">Shopee</a>
+        <a href="#produtos" data-filtro-plataforma="Shopee">Shopee</a>
+        <a href="#produtos" data-filtro-plataforma="Mercado Livre">Mercado Livre</a>
       </nav>
     </div>
   </header>
@@ -2400,6 +2401,10 @@
 
     filtrar();
   </script>
+
+<script>
+document.querySelectorAll('[data-filtro-plataforma]').forEach(function(a){a.addEventListener('click',function(){var plat=a.getAttribute('data-filtro-plataforma');document.querySelectorAll('.produto').forEach(function(card){var link=card.querySelector('[data-plataforma]');card.style.display=(link&&link.getAttribute('data-plataforma')===plat)?'':'none';});var r=document.getElementById('resultado');if(r)r.textContent='Mostrando só '+plat;});});
+</script>
 </body>
 </html>
 <!-- teste de publicacao via Muse 28/12/2026 -->
