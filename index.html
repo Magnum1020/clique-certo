@@ -329,9 +329,9 @@
     @keyframes pulsoBanner{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 
     /* Menu animado Clique Certo */
-    .categorias{position:sticky;top:10px;z-index:50;padding:10px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(24,38,58,.16);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .categorias{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px;padding:12px;border-radius:20px;background:rgba(255,255,255,.88);box-shadow:0 12px 32px rgba(24,38,58,.12)}
     .categorias::-webkit-scrollbar{display:none}
-    .categorias button{flex:0 0 auto;border:2px solid var(--laranja);border-radius:999px;transition:all .25s ease}
+    .categorias button{border:2px solid var(--laranja);border-radius:14px;padding:12px 6px;text-align:center;transition:all .25s ease}.categorias a{display:flex;align-items:center;justify-content:center}
     .categorias button:active{transform:scale(.96)}
     .categorias button.ativo{background:linear-gradient(120deg,var(--laranja),#f08c00);border-color:transparent;color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(240,140,0,.38)}
     .categorias .icone{display:inline-block;margin-right:6px;transition:transform .25s ease}
@@ -392,13 +392,13 @@
       </div>
 
       <div class="categorias" role="group" aria-label="Filtrar por categoria">
-        <button type="button" class="ativo" data-categoria="todos"><span class="icone">🛍️</span>Todos<span class="qtd">105</span></button>
+        <button type="button" class="ativo" data-categoria="todos"><span class="icone">🛍️</span>Todos<span class="qtd">126</span></button>
         <button type="button" data-categoria="praia"><span class="icone">🏖️</span>Praia<span class="qtd">31</span></button>
         <button type="button" data-categoria="eletronicos"><span class="icone">🎧</span>Eletrônicos<span class="qtd">13</span></button>
-        <button type="button" data-categoria="casa-inteligente"><span class="icone">💡</span>Smart<span class="qtd">4</span></button>
-        <button type="button" data-categoria="casa"><span class="icone">🏠</span>Casa<span class="qtd">8</span></button>
+        <button type="button" data-categoria="casa-inteligente"><span class="icone">💡</span>Smart<span class="qtd">7</span></button>
+        <button type="button" data-categoria="casa"><span class="icone">🏠</span>Casa<span class="qtd">10</span></button>
         <button type="button" data-categoria="academia"><span class="icone">🏋️</span>Academia<span class="qtd">10</span></button>
-        <button type="button" data-categoria="veiculos"><span class="icone">🚗</span>Veículos<span class="qtd">9</span></button>
+        <button type="button" data-categoria="veiculos"><span class="icone">🚗</span>Veículos<span class="qtd">25</span></button>
         <button type="button" data-categoria="games"><span class="icone">🎮</span>Games<span class="qtd">10</span></button>
         <button type="button" data-categoria="roupas"><span class="icone">👕</span>Roupas<span class="qtd">10</span></button>
         <button type="button" data-categoria="notebooks"><span class="icone">💻</span>Notebooks<span class="qtd">10</span></button>
