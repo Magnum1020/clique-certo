@@ -403,6 +403,14 @@
     .categorias-topo a.ativo,.categorias a.ativo{background:var(--azul);border-color:var(--azul);color:#fff}
     .categorias-topo .qtd,.categorias a .qtd{font-size:12px;opacity:.75}
     @media (max-width:640px){.categorias-topo .container{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.categorias-topo a{white-space:nowrap}}
+  
+    /* Categorias logo abaixo do menu principal (topo fixo) */
+    header .categorias-topo{background:rgba(10,22,45,.35);border-top:1px solid rgba(255,255,255,.16);border-bottom:3px solid var(--laranja);padding:10px 0 12px}
+    header .categorias-topo .container{display:flex;gap:8px;flex-wrap:wrap}
+    header .categorias-topo a{background:#fff;color:var(--azul);border:1.5px solid #fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;min-height:40px}
+    header .categorias-topo a:hover{border-color:var(--laranja)}
+    header .categorias-topo a.ativo{background:linear-gradient(135deg,#f08c00,#ff6b00);border-color:transparent;color:#fff}
+    @media (max-width:640px){header .categorias-topo .container{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}header .categorias-topo a{white-space:nowrap;flex:0 0 auto}}
   </style>
 </head>
 <body>
@@ -425,8 +433,9 @@
         <a href="#contatos">📲 Contatos</a>
       </nav>
     </div>
+    <nav class="categorias-topo" aria-label="Categorias da loja"><div class="container"><a href="index.html"><span class="icone">🛍️</span>Todos<span class="qtd">191</span></a><a href="praia.html"><span class="icone">🏖️</span>Praia<span class="qtd">57</span></a><a href="eletronicos.html"><span class="icone">🎧</span>Eletrônicos<span class="qtd">19</span></a><a href="casa-inteligente.html"><span class="icone">💡</span>Casa Inteligente<span class="qtd">10</span></a><a href="casa.html"><span class="icone">🏠</span>Casa<span class="qtd">18</span></a><a href="academia.html"><span class="icone">🏋️</span>Academia<span class="qtd">13</span></a><a href="veiculos.html"><span class="icone">🚗</span>Veículos<span class="qtd">37</span></a><a href="games.html"><span class="icone">🎮</span>Games<span class="qtd">14</span></a><a href="roupas.html"><span class="icone">👕</span>Roupas<span class="qtd">12</span></a><a href="notebooks.html" class="ativo" aria-current="page"><span class="icone">💻</span>Notebooks<span class="qtd">11</span></a></div></nav>
   </header>
-  <nav class="categorias-topo" aria-label="Categorias da loja"><div class="container"><a href="index.html"><span class="icone">🛍️</span>Todos<span class="qtd">191</span></a><a href="praia.html"><span class="icone">🏖️</span>Praia<span class="qtd">57</span></a><a href="eletronicos.html"><span class="icone">🎧</span>Eletrônicos<span class="qtd">19</span></a><a href="casa-inteligente.html"><span class="icone">💡</span>Casa Inteligente<span class="qtd">10</span></a><a href="casa.html"><span class="icone">🏠</span>Casa<span class="qtd">18</span></a><a href="academia.html"><span class="icone">🏋️</span>Academia<span class="qtd">13</span></a><a href="veiculos.html"><span class="icone">🚗</span>Veículos<span class="qtd">37</span></a><a href="games.html"><span class="icone">🎮</span>Games<span class="qtd">14</span></a><a href="roupas.html"><span class="icone">👕</span>Roupas<span class="qtd">12</span></a><a href="notebooks.html" class="ativo" aria-current="page"><span class="icone">💻</span>Notebooks<span class="qtd">11</span></a></div></nav>
+
 
 
   <section class="hero" id="inicio">
@@ -466,19 +475,6 @@
             <option value="maior-preco">Maior preço</option>
           </select>
         </label>
-      </div>
-
-      <div class="categorias" role="group" aria-label="Categorias da loja">
-        <a href="index.html"><span class="icone">🛍️</span>Todos<span class="qtd">191</span></a>
-        <a href="praia.html"><span class="icone">🏖️</span>Praia<span class="qtd">57</span></a>
-        <a href="eletronicos.html"><span class="icone">🎧</span>Eletrônicos<span class="qtd">19</span></a>
-        <a href="casa-inteligente.html"><span class="icone">💡</span>Casa Inteligente<span class="qtd">10</span></a>
-        <a href="casa.html"><span class="icone">🏠</span>Casa<span class="qtd">18</span></a>
-        <a href="academia.html"><span class="icone">🏋️</span>Academia<span class="qtd">13</span></a>
-        <a href="veiculos.html"><span class="icone">🚗</span>Veículos<span class="qtd">37</span></a>
-        <a href="games.html"><span class="icone">🎮</span>Games<span class="qtd">14</span></a>
-        <a href="roupas.html"><span class="icone">👕</span>Roupas<span class="qtd">12</span></a>
-        <a href="notebooks.html" class="ativo" aria-current="page"><span class="icone">💻</span>Notebooks<span class="qtd">11</span></a>
       </div>
 
       <div class="grade" id="grade">
